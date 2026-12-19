@@ -9,14 +9,30 @@ A Python scanner and research tool on IBKR TWS **Paper Trading** (`127.0.0.1:749
 
 ## Status
 
-- Repository set up from the Google Drive baseline (provisional layout; see `docs/handoff/`).
-- Phase 0 (project audit) is complete and READY_FOR_REVIEW: see `docs/IMPLEMENTATION_GAP_ANALYSIS.md`, `PROJECT_STATUS.md`, and `AGENT_HANDOFF.md`. **Phase 1 is not started and not authorized.** No application code exists yet beyond the two diagnostic scripts.
+- Phase 0 (project audit): accepted. See `docs/IMPLEMENTATION_GAP_ANALYSIS.md`.
+- Phase 1 (secure Paper connection and diagnostics): implemented, 87 tests pass, **awaiting your run against TWS Paper and your acceptance**. See `docs/PHASE1_REPORT.md`.
+- Phase 2 is not started and not authorized.
+
+## Quick start (Windows, TWS Paper running)
+
+```
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements-dev.txt
+python -m pytest -q
+python scripts\phase1_diagnostics.py --dry-run
+python scripts\phase1_diagnostics.py
+```
 
 ## Layout
 
 | Path | Content |
 |---|---|
 | `docs/` | Master plan, addendum, start-here guide, approvals |
+| `src/ibkr_value/` | Phase 1 modules: config, guards, error classification, request IDs, rate limiting, client-ID registry, attestation, connection |
+| `tests/` | Unit tests, an offline fake TWS, and the safety scan test |
+| `scripts/` | `phase1_diagnostics.py` (Paper-only diagnostics) and `safety_scan.py` |
+| `config/` | `environment_attestation.json` (manual attestations; no account numbers) |
 | `diagnostics/` | The two diagnostic scripts used on 2026-12-16 (capability audit, generic filter test) with READMEs and `.bat` launchers |
 | `evidence/` | Raw outputs of those two runs (immutable; never overwrite) |
 | `PROJECT_STATUS.md`, `AGENT_HANDOFF.md`, `handoffs/` | Current status and agent continuity records |

@@ -17,3 +17,7 @@ output/
 *.skill
 draft/
 NVDA_DCF*
+
+# Phase 1
+.client_locks/
+.pytest_cache/
