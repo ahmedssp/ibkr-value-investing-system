@@ -10,7 +10,7 @@ A Python scanner and research tool on IBKR TWS **Paper Trading** (`127.0.0.1:749
 ## Status
 
 - Repository set up from the Google Drive baseline (provisional layout; see `docs/handoff/`).
-- Phase 0 (project audit) awaits the owner's acceptance. **Phase 1 is not started and not authorized.** No application code exists yet beyond the two diagnostic scripts.
+- Phase 0 (project audit) is complete and READY_FOR_REVIEW: see `docs/IMPLEMENTATION_GAP_ANALYSIS.md`, `PROJECT_STATUS.md`, and `AGENT_HANDOFF.md`. **Phase 1 is not started and not authorized.** No application code exists yet beyond the two diagnostic scripts.
 
 ## Layout
 
@@ -19,6 +19,7 @@ A Python scanner and research tool on IBKR TWS **Paper Trading** (`127.0.0.1:749
 | `docs/` | Master plan, addendum, start-here guide, approvals |
 | `diagnostics/` | The two diagnostic scripts used on 2026-12-16 (capability audit, generic filter test) with READMEs and `.bat` launchers |
 | `evidence/` | Raw outputs of those two runs (immutable; never overwrite) |
+| `PROJECT_STATUS.md`, `AGENT_HANDOFF.md`, `handoffs/` | Current status and agent continuity records |
 | `SHA256SUMS` | SHA-256 of every tracked file; check with `sha256sum -c SHA256SUMS` |
 
 ## Rules that never change
