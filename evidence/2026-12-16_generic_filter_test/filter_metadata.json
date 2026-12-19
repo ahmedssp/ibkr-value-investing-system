@@ -1,0 +1,191 @@
+{
+  "core_api_filters": {
+    "avgUsdVolumeAbove": {
+      "filter_id": "AVGVOLUME_USD",
+      "access": "unrestricted",
+      "category": "High/Low/Volume",
+      "vendor": "",
+      "display_name": "Avg Volume ($) Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    },
+    "histPerfRatio6mBelow": {
+      "filter_id": "HPR_6M",
+      "access": "allowed",
+      "category": "Fundamentals",
+      "vendor": "",
+      "display_name": "6 Months Performance Below",
+      "field_var_name": "max",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    },
+    "lastVsEMAChangeRatio200Above": {
+      "filter_id": "PRICE_VS_EMA_200",
+      "access": "allowed",
+      "category": "General",
+      "vendor": "",
+      "display_name": "Price vs EMA(200) Change(%) Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    },
+    "lastVsEMAChangeRatio200Below": {
+      "filter_id": "PRICE_VS_EMA_200",
+      "access": "allowed",
+      "category": "General",
+      "vendor": "",
+      "display_name": "Price vs EMA(200) Change(%) Below",
+      "field_var_name": "max",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    },
+    "marketCapAbove1e6": {
+      "filter_id": "MKTCAP",
+      "access": "allowed",
+      "category": "Fundamentals",
+      "vendor": "",
+      "display_name": "Capitalization Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    },
+    "priceAbove": {
+      "filter_id": "PRICE",
+      "access": "allowed",
+      "category": "Prices",
+      "vendor": "",
+      "display_name": "Price Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    },
+    "stkTypes": {
+      "filter_id": "STKTYPE",
+      "access": "unrestricted",
+      "category": "General",
+      "vendor": "",
+      "display_name": "Stock type",
+      "field_var_name": "field",
+      "listed_for_us_stocks": true,
+      "classification": "API_FILTER_LIST_ENTRY"
+    }
+  },
+  "restricted_ui_financial_probes": {
+    "maxPeRatio": {
+      "filter_id": "PERATIO",
+      "access": "restricted;f=REUTFUND:15",
+      "category": "Fundamentals",
+      "vendor": "REUTFUND",
+      "display_name": "P/E Ratio Below (Refinitiv)",
+      "field_var_name": "max",
+      "listed_for_us_stocks": true,
+      "classification": "UI_FILTER_EXPERIMENTAL"
+    },
+    "maxPrice2Bk": {
+      "filter_id": "PRICE2BK",
+      "access": "restricted;f=REUTFUND:15",
+      "category": "Fundamentals",
+      "vendor": "REUTFUND",
+      "display_name": "Price/Book Ratio Below (Refinitiv)",
+      "field_var_name": "max",
+      "listed_for_us_stocks": true,
+      "classification": "UI_FILTER_EXPERIMENTAL"
+    },
+    "operatingMarginTTMAbove": {
+      "filter_id": "OPERATING_MARGIN_TTM",
+      "access": "restricted;f=REUTFUND:15",
+      "category": "Fundamentals",
+      "vendor": "REUTFUND",
+      "display_name": "Operating Margin (Refinitiv) Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "UI_FILTER_EXPERIMENTAL"
+    },
+    "returnOnInvestmentTTMAbove": {
+      "filter_id": "RETURN_ON_INVESTMENT_TTM",
+      "access": "restricted;f=REUTFUND:15",
+      "category": "Fundamentals",
+      "vendor": "REUTFUND",
+      "display_name": "Return On Investment (Refinitiv) Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "UI_FILTER_EXPERIMENTAL"
+    },
+    "revGrowthRate5YAbove": {
+      "filter_id": "REV_GROWTH_RATE_5Y",
+      "access": "restricted;f=REUTFUND:15",
+      "category": "Fundamentals",
+      "vendor": "REUTFUND",
+      "display_name": "Revenue Growth Rate 5Y (Refinitiv) Above",
+      "field_var_name": "min",
+      "listed_for_us_stocks": true,
+      "classification": "UI_FILTER_EXPERIMENTAL"
+    }
+  },
+  "lipper_filter_compatibility": [
+    {
+      "test_name": "lipper_pe_below_25",
+      "tag": "lipperPrice2EarningsRatioBelow",
+      "filter_id": "LIPPER_PRICE_2_EARNINGS",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    },
+    {
+      "test_name": "lipper_pb_below_3",
+      "tag": "lipperPrice2BookRatioBelow",
+      "filter_id": "LIPPER_PRICE_2_BOOK",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    },
+    {
+      "test_name": "lipper_interest_coverage_above_4",
+      "tag": "lipperEBIT2InterestAbove",
+      "filter_id": "LIPPER_EBIT_2_INT",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    },
+    {
+      "test_name": "lipper_sales_growth_5y_above_5",
+      "tag": "lipperSalesGrowth5yrAbove",
+      "filter_id": "LIPPER_SALES_GRWTH_5YR",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    },
+    {
+      "test_name": "lipper_roE_3y_above_12",
+      "tag": "lipperReturnOnEquity3yrAbove",
+      "filter_id": "LIPPER_ROE_3YR",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    },
+    {
+      "test_name": "lipper_roi_3y_above_12",
+      "tag": "lipperReturnOnInvestment3yrAbove",
+      "filter_id": "LIPPER_ROI_3YR",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    },
+    {
+      "test_name": "lipper_debt_equity_below_1",
+      "tag": "lipperTotalDebt2TotalEquityBelow",
+      "filter_id": "LIPPER_TOT_DEBT_2_TOT_EQ",
+      "api_filter_list_entry": true,
+      "access": "unrestricted",
+      "listed_for_us_stocks": false,
+      "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+    }
+  ]
+}

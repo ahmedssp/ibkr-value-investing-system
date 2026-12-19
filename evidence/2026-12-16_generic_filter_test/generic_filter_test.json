@@ -1,0 +1,5675 @@
+{
+  "audit_type": "IBKR TWS API Generic Scanner Filter Test",
+  "started_utc": "2026-12-16T13:09:16.450066+00:00",
+  "connection": {
+    "host": "127.0.0.1",
+    "port": 7497,
+    "client_id": 23
+  },
+  "environment": {
+    "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+    "ibapi_version": "9.81.1.post1"
+  },
+  "scanner": {
+    "instrument": "STK",
+    "location_code": "STK.US.MAJOR",
+    "scan_code": "MOST_ACTIVE_AVG_USD",
+    "rows_requested": 50,
+    "max_results_per_scan": 50
+  },
+  "server_time_utc": "2026-12-16T13:09:16+00:00",
+  "xml_summary": {
+    "us_stocks_instrument_found": true,
+    "us_stocks_filter_ids_count": 170,
+    "api_filter_codes_count": 626,
+    "ui_filter_codes_count": 733,
+    "scan_code_found": true
+  },
+  "filter_metadata": {
+    "core_api_filters": {
+      "avgUsdVolumeAbove": {
+        "filter_id": "AVGVOLUME_USD",
+        "access": "unrestricted",
+        "category": "High/Low/Volume",
+        "vendor": "",
+        "display_name": "Avg Volume ($) Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      },
+      "histPerfRatio6mBelow": {
+        "filter_id": "HPR_6M",
+        "access": "allowed",
+        "category": "Fundamentals",
+        "vendor": "",
+        "display_name": "6 Months Performance Below",
+        "field_var_name": "max",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      },
+      "lastVsEMAChangeRatio200Above": {
+        "filter_id": "PRICE_VS_EMA_200",
+        "access": "allowed",
+        "category": "General",
+        "vendor": "",
+        "display_name": "Price vs EMA(200) Change(%) Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      },
+      "lastVsEMAChangeRatio200Below": {
+        "filter_id": "PRICE_VS_EMA_200",
+        "access": "allowed",
+        "category": "General",
+        "vendor": "",
+        "display_name": "Price vs EMA(200) Change(%) Below",
+        "field_var_name": "max",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      },
+      "marketCapAbove1e6": {
+        "filter_id": "MKTCAP",
+        "access": "allowed",
+        "category": "Fundamentals",
+        "vendor": "",
+        "display_name": "Capitalization Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      },
+      "priceAbove": {
+        "filter_id": "PRICE",
+        "access": "allowed",
+        "category": "Prices",
+        "vendor": "",
+        "display_name": "Price Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      },
+      "stkTypes": {
+        "filter_id": "STKTYPE",
+        "access": "unrestricted",
+        "category": "General",
+        "vendor": "",
+        "display_name": "Stock type",
+        "field_var_name": "field",
+        "listed_for_us_stocks": true,
+        "classification": "API_FILTER_LIST_ENTRY"
+      }
+    },
+    "restricted_ui_financial_probes": {
+      "maxPeRatio": {
+        "filter_id": "PERATIO",
+        "access": "restricted;f=REUTFUND:15",
+        "category": "Fundamentals",
+        "vendor": "REUTFUND",
+        "display_name": "P/E Ratio Below (Refinitiv)",
+        "field_var_name": "max",
+        "listed_for_us_stocks": true,
+        "classification": "UI_FILTER_EXPERIMENTAL"
+      },
+      "maxPrice2Bk": {
+        "filter_id": "PRICE2BK",
+        "access": "restricted;f=REUTFUND:15",
+        "category": "Fundamentals",
+        "vendor": "REUTFUND",
+        "display_name": "Price/Book Ratio Below (Refinitiv)",
+        "field_var_name": "max",
+        "listed_for_us_stocks": true,
+        "classification": "UI_FILTER_EXPERIMENTAL"
+      },
+      "operatingMarginTTMAbove": {
+        "filter_id": "OPERATING_MARGIN_TTM",
+        "access": "restricted;f=REUTFUND:15",
+        "category": "Fundamentals",
+        "vendor": "REUTFUND",
+        "display_name": "Operating Margin (Refinitiv) Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "UI_FILTER_EXPERIMENTAL"
+      },
+      "returnOnInvestmentTTMAbove": {
+        "filter_id": "RETURN_ON_INVESTMENT_TTM",
+        "access": "restricted;f=REUTFUND:15",
+        "category": "Fundamentals",
+        "vendor": "REUTFUND",
+        "display_name": "Return On Investment (Refinitiv) Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "UI_FILTER_EXPERIMENTAL"
+      },
+      "revGrowthRate5YAbove": {
+        "filter_id": "REV_GROWTH_RATE_5Y",
+        "access": "restricted;f=REUTFUND:15",
+        "category": "Fundamentals",
+        "vendor": "REUTFUND",
+        "display_name": "Revenue Growth Rate 5Y (Refinitiv) Above",
+        "field_var_name": "min",
+        "listed_for_us_stocks": true,
+        "classification": "UI_FILTER_EXPERIMENTAL"
+      }
+    },
+    "lipper_filter_compatibility": [
+      {
+        "test_name": "lipper_pe_below_25",
+        "tag": "lipperPrice2EarningsRatioBelow",
+        "filter_id": "LIPPER_PRICE_2_EARNINGS",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      },
+      {
+        "test_name": "lipper_pb_below_3",
+        "tag": "lipperPrice2BookRatioBelow",
+        "filter_id": "LIPPER_PRICE_2_BOOK",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      },
+      {
+        "test_name": "lipper_interest_coverage_above_4",
+        "tag": "lipperEBIT2InterestAbove",
+        "filter_id": "LIPPER_EBIT_2_INT",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      },
+      {
+        "test_name": "lipper_sales_growth_5y_above_5",
+        "tag": "lipperSalesGrowth5yrAbove",
+        "filter_id": "LIPPER_SALES_GRWTH_5YR",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      },
+      {
+        "test_name": "lipper_roE_3y_above_12",
+        "tag": "lipperReturnOnEquity3yrAbove",
+        "filter_id": "LIPPER_ROE_3YR",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      },
+      {
+        "test_name": "lipper_roi_3y_above_12",
+        "tag": "lipperReturnOnInvestment3yrAbove",
+        "filter_id": "LIPPER_ROI_3YR",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      },
+      {
+        "test_name": "lipper_debt_equity_below_1",
+        "tag": "lipperTotalDebt2TotalEquityBelow",
+        "filter_id": "LIPPER_TOT_DEBT_2_TOT_EQ",
+        "api_filter_list_entry": true,
+        "access": "unrestricted",
+        "listed_for_us_stocks": false,
+        "decision": "SKIP_FOR_STK_US_UNLESS_RUNTIME_TEST_PROVES_OTHERWISE"
+      }
+    ]
+  },
+  "baseline_stability": {
+    "before_count": 50,
+    "after_count": 50,
+    "same_symbol_set": true,
+    "overlap_count": 50,
+    "note": "If baseline changes between repeats, result-set differences in other tests are less conclusive."
+  },
+  "core_api_filter_tests": [
+    {
+      "test_name": "baseline_no_filters",
+      "group": "CORE_API",
+      "tag_values": [],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "SPY",
+        "ANT",
+        "QQQ",
+        "NVDA",
+        "MU",
+        "SPCX",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "IWM",
+        "INTC",
+        "SOXL",
+        "GOOG",
+        "VOO",
+        "IVV",
+        "TSM",
+        "SOXS",
+        "SMH",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "HYG",
+        "TQQQ",
+        "LLY",
+        "TLT",
+        "SNDK",
+        "SOXX",
+        "LQD",
+        "PANW",
+        "LITE",
+        "BE",
+        "GLD",
+        "MRNA",
+        "V",
+        "SQQQ",
+        "WMT",
+        "WDC",
+        "STX",
+        "SKHY",
+        "BRK B",
+        "DELL",
+        "CSCO",
+        "CRWV",
+        "CRWD",
+        "GEV"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "SPY",
+          "sec_type": "STK",
+          "con_id": 756733,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPY"
+        },
+        {
+          "rank": 1,
+          "symbol": "ANT",
+          "sec_type": "STK",
+          "con_id": 943990769,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ANT"
+        },
+        {
+          "rank": 2,
+          "symbol": "QQQ",
+          "sec_type": "STK",
+          "con_id": 320227571,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QQQ"
+        },
+        {
+          "rank": 3,
+          "symbol": "NVDA",
+          "sec_type": "STK",
+          "con_id": 4815747,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NVDA"
+        },
+        {
+          "rank": 4,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 5,
+          "symbol": "SPCX",
+          "sec_type": "STK",
+          "con_id": 890493863,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPCX"
+        },
+        {
+          "rank": 6,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 7,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 8,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 9,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 10,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 11,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 12,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 13,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 14,
+          "symbol": "IWM",
+          "sec_type": "STK",
+          "con_id": 9579970,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IWM"
+        },
+        {
+          "rank": 15,
+          "symbol": "INTC",
+          "sec_type": "STK",
+          "con_id": 270639,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "INTC"
+        },
+        {
+          "rank": 16,
+          "symbol": "SOXL",
+          "sec_type": "STK",
+          "con_id": 73340487,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXL"
+        },
+        {
+          "rank": 17,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 18,
+          "symbol": "VOO",
+          "sec_type": "STK",
+          "con_id": 136155102,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "VOO"
+        },
+        {
+          "rank": 19,
+          "symbol": "IVV",
+          "sec_type": "STK",
+          "con_id": 8991352,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IVV"
+        },
+        {
+          "rank": 20,
+          "symbol": "TSM",
+          "sec_type": "STK",
+          "con_id": 6223250,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSM"
+        },
+        {
+          "rank": 21,
+          "symbol": "SOXS",
+          "sec_type": "STK",
+          "con_id": 892340391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXS"
+        },
+        {
+          "rank": 22,
+          "symbol": "SMH",
+          "sec_type": "STK",
+          "con_id": 229725622,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SMH"
+        },
+        {
+          "rank": 23,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 24,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 25,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 26,
+          "symbol": "HYG",
+          "sec_type": "STK",
+          "con_id": 43652089,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "HYG"
+        },
+        {
+          "rank": 27,
+          "symbol": "TQQQ",
+          "sec_type": "STK",
+          "con_id": 72539702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TQQQ"
+        },
+        {
+          "rank": 28,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 29,
+          "symbol": "TLT",
+          "sec_type": "STK",
+          "con_id": 15547841,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TLT"
+        },
+        {
+          "rank": 30,
+          "symbol": "SNDK",
+          "sec_type": "STK",
+          "con_id": 760250490,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SNDK"
+        },
+        {
+          "rank": 31,
+          "symbol": "SOXX",
+          "sec_type": "STK",
+          "con_id": 12658194,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXX"
+        },
+        {
+          "rank": 32,
+          "symbol": "LQD",
+          "sec_type": "STK",
+          "con_id": 15547816,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LQD"
+        },
+        {
+          "rank": 33,
+          "symbol": "PANW",
+          "sec_type": "STK",
+          "con_id": 110619459,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PANW"
+        },
+        {
+          "rank": 34,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 35,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 36,
+          "symbol": "GLD",
+          "sec_type": "STK",
+          "con_id": 51529211,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GLD"
+        },
+        {
+          "rank": 37,
+          "symbol": "MRNA",
+          "sec_type": "STK",
+          "con_id": 344809106,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRNA"
+        },
+        {
+          "rank": 38,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 39,
+          "symbol": "SQQQ",
+          "sec_type": "STK",
+          "con_id": 831082828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SQQQ"
+        },
+        {
+          "rank": 40,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 41,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 42,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 43,
+          "symbol": "SKHY",
+          "sec_type": "STK",
+          "con_id": 899700992,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SKHY"
+        },
+        {
+          "rank": 44,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 45,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 46,
+          "symbol": "CSCO",
+          "sec_type": "STK",
+          "con_id": 268084,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CSCO"
+        },
+        {
+          "rank": 47,
+          "symbol": "CRWV",
+          "sec_type": "STK",
+          "con_id": 771759702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWV"
+        },
+        {
+          "rank": 48,
+          "symbol": "CRWD",
+          "sec_type": "STK",
+          "con_id": 370757467,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWD"
+        },
+        {
+          "rank": 49,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": false
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 0.88
+    },
+    {
+      "test_name": "stock_type_corp",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "stkTypes",
+          "value": "inc:CORP"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "ANT",
+        "NVDA",
+        "MU",
+        "SPCX",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "INTC",
+        "GOOG",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "LLY",
+        "SNDK",
+        "PANW",
+        "LITE",
+        "BE",
+        "MRNA",
+        "V",
+        "WMT",
+        "WDC",
+        "STX",
+        "BRK B",
+        "DELL",
+        "CSCO",
+        "CRWD",
+        "CRWV",
+        "GEV",
+        "COST",
+        "NFLX",
+        "APP",
+        "AMAT",
+        "JPM",
+        "NBIS",
+        "ASML",
+        "COHR",
+        "LRCX",
+        "UNH",
+        "TXN",
+        "XOM",
+        "JNJ",
+        "MA",
+        "QCOM",
+        "GS",
+        "CAT"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "ANT",
+          "sec_type": "STK",
+          "con_id": 943990769,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ANT"
+        },
+        {
+          "rank": 1,
+          "symbol": "NVDA",
+          "sec_type": "STK",
+          "con_id": 4815747,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NVDA"
+        },
+        {
+          "rank": 2,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 3,
+          "symbol": "SPCX",
+          "sec_type": "STK",
+          "con_id": 890493863,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPCX"
+        },
+        {
+          "rank": 4,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 5,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 6,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 7,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 8,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 9,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 10,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 11,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 12,
+          "symbol": "INTC",
+          "sec_type": "STK",
+          "con_id": 270639,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "INTC"
+        },
+        {
+          "rank": 13,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 14,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 15,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 16,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 17,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 18,
+          "symbol": "SNDK",
+          "sec_type": "STK",
+          "con_id": 760250490,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SNDK"
+        },
+        {
+          "rank": 19,
+          "symbol": "PANW",
+          "sec_type": "STK",
+          "con_id": 110619459,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PANW"
+        },
+        {
+          "rank": 20,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 21,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 22,
+          "symbol": "MRNA",
+          "sec_type": "STK",
+          "con_id": 344809106,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRNA"
+        },
+        {
+          "rank": 23,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 24,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 25,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 26,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 27,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 28,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 29,
+          "symbol": "CSCO",
+          "sec_type": "STK",
+          "con_id": 268084,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CSCO"
+        },
+        {
+          "rank": 30,
+          "symbol": "CRWD",
+          "sec_type": "STK",
+          "con_id": 370757467,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWD"
+        },
+        {
+          "rank": 31,
+          "symbol": "CRWV",
+          "sec_type": "STK",
+          "con_id": 771759702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWV"
+        },
+        {
+          "rank": 32,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        },
+        {
+          "rank": 33,
+          "symbol": "COST",
+          "sec_type": "STK",
+          "con_id": 272997,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COST"
+        },
+        {
+          "rank": 34,
+          "symbol": "NFLX",
+          "sec_type": "STK",
+          "con_id": 15124833,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NFLX"
+        },
+        {
+          "rank": 35,
+          "symbol": "APP",
+          "sec_type": "STK",
+          "con_id": 481863646,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "APP"
+        },
+        {
+          "rank": 36,
+          "symbol": "AMAT",
+          "sec_type": "STK",
+          "con_id": 266093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMAT"
+        },
+        {
+          "rank": 37,
+          "symbol": "JPM",
+          "sec_type": "STK",
+          "con_id": 1520593,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "JPM"
+        },
+        {
+          "rank": 38,
+          "symbol": "NBIS",
+          "sec_type": "STK",
+          "con_id": 88819736,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NBIS"
+        },
+        {
+          "rank": 39,
+          "symbol": "ASML",
+          "sec_type": "STK",
+          "con_id": 117902840,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ASML"
+        },
+        {
+          "rank": 40,
+          "symbol": "COHR",
+          "sec_type": "STK",
+          "con_id": 584127832,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COHR"
+        },
+        {
+          "rank": 41,
+          "symbol": "LRCX",
+          "sec_type": "STK",
+          "con_id": 732440574,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LRCX"
+        },
+        {
+          "rank": 42,
+          "symbol": "UNH",
+          "sec_type": "STK",
+          "con_id": 13272,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "UNH"
+        },
+        {
+          "rank": 43,
+          "symbol": "TXN",
+          "sec_type": "STK",
+          "con_id": 13096,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TXN"
+        },
+        {
+          "rank": 44,
+          "symbol": "XOM",
+          "sec_type": "STK",
+          "con_id": 895178251,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "XOM"
+        },
+        {
+          "rank": 45,
+          "symbol": "JNJ",
+          "sec_type": "STK",
+          "con_id": 8719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "JNJ"
+        },
+        {
+          "rank": 46,
+          "symbol": "MA",
+          "sec_type": "STK",
+          "con_id": 38685693,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MA"
+        },
+        {
+          "rank": 47,
+          "symbol": "QCOM",
+          "sec_type": "STK",
+          "con_id": 273544,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QCOM"
+        },
+        {
+          "rank": 48,
+          "symbol": "GS",
+          "sec_type": "STK",
+          "con_id": 4627828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GS"
+        },
+        {
+          "rank": 49,
+          "symbol": "CAT",
+          "sec_type": "STK",
+          "con_id": 5437,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CAT"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 33,
+        "baseline_only_count": 17,
+        "candidate_only_count": 17,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": false,
+        "assessment": "OUTPUT_CHANGED_FILTER_MAY_HAVE_APPLIED"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 0.75
+    },
+    {
+      "test_name": "market_cap_min_2bn",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "marketCapAbove1e6",
+          "value": "2000"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "SPY",
+        "ANT",
+        "QQQ",
+        "NVDA",
+        "MU",
+        "SPCX",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "IWM",
+        "INTC",
+        "SOXL",
+        "GOOG",
+        "VOO",
+        "IVV",
+        "TSM",
+        "SMH",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "HYG",
+        "TQQQ",
+        "LLY",
+        "TLT",
+        "SNDK",
+        "SOXX",
+        "LQD",
+        "PANW",
+        "LITE",
+        "BE",
+        "GLD",
+        "MRNA",
+        "V",
+        "WMT",
+        "WDC",
+        "STX",
+        "SKHY",
+        "BRK B",
+        "DELL",
+        "CSCO",
+        "CRWD",
+        "CRWV",
+        "GEV",
+        "SGOV",
+        "COST"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "SPY",
+          "sec_type": "STK",
+          "con_id": 756733,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPY"
+        },
+        {
+          "rank": 1,
+          "symbol": "ANT",
+          "sec_type": "STK",
+          "con_id": 943990769,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ANT"
+        },
+        {
+          "rank": 2,
+          "symbol": "QQQ",
+          "sec_type": "STK",
+          "con_id": 320227571,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QQQ"
+        },
+        {
+          "rank": 3,
+          "symbol": "NVDA",
+          "sec_type": "STK",
+          "con_id": 4815747,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NVDA"
+        },
+        {
+          "rank": 4,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 5,
+          "symbol": "SPCX",
+          "sec_type": "STK",
+          "con_id": 890493863,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPCX"
+        },
+        {
+          "rank": 6,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 7,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 8,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 9,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 10,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 11,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 12,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 13,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 14,
+          "symbol": "IWM",
+          "sec_type": "STK",
+          "con_id": 9579970,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IWM"
+        },
+        {
+          "rank": 15,
+          "symbol": "INTC",
+          "sec_type": "STK",
+          "con_id": 270639,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "INTC"
+        },
+        {
+          "rank": 16,
+          "symbol": "SOXL",
+          "sec_type": "STK",
+          "con_id": 73340487,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXL"
+        },
+        {
+          "rank": 17,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 18,
+          "symbol": "VOO",
+          "sec_type": "STK",
+          "con_id": 136155102,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "VOO"
+        },
+        {
+          "rank": 19,
+          "symbol": "IVV",
+          "sec_type": "STK",
+          "con_id": 8991352,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IVV"
+        },
+        {
+          "rank": 20,
+          "symbol": "TSM",
+          "sec_type": "STK",
+          "con_id": 6223250,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSM"
+        },
+        {
+          "rank": 21,
+          "symbol": "SMH",
+          "sec_type": "STK",
+          "con_id": 229725622,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SMH"
+        },
+        {
+          "rank": 22,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 23,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 24,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 25,
+          "symbol": "HYG",
+          "sec_type": "STK",
+          "con_id": 43652089,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "HYG"
+        },
+        {
+          "rank": 26,
+          "symbol": "TQQQ",
+          "sec_type": "STK",
+          "con_id": 72539702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TQQQ"
+        },
+        {
+          "rank": 27,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 28,
+          "symbol": "TLT",
+          "sec_type": "STK",
+          "con_id": 15547841,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TLT"
+        },
+        {
+          "rank": 29,
+          "symbol": "SNDK",
+          "sec_type": "STK",
+          "con_id": 760250490,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SNDK"
+        },
+        {
+          "rank": 30,
+          "symbol": "SOXX",
+          "sec_type": "STK",
+          "con_id": 12658194,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXX"
+        },
+        {
+          "rank": 31,
+          "symbol": "LQD",
+          "sec_type": "STK",
+          "con_id": 15547816,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LQD"
+        },
+        {
+          "rank": 32,
+          "symbol": "PANW",
+          "sec_type": "STK",
+          "con_id": 110619459,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PANW"
+        },
+        {
+          "rank": 33,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 34,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 35,
+          "symbol": "GLD",
+          "sec_type": "STK",
+          "con_id": 51529211,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GLD"
+        },
+        {
+          "rank": 36,
+          "symbol": "MRNA",
+          "sec_type": "STK",
+          "con_id": 344809106,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRNA"
+        },
+        {
+          "rank": 37,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 38,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 39,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 40,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 41,
+          "symbol": "SKHY",
+          "sec_type": "STK",
+          "con_id": 899700992,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SKHY"
+        },
+        {
+          "rank": 42,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 43,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 44,
+          "symbol": "CSCO",
+          "sec_type": "STK",
+          "con_id": 268084,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CSCO"
+        },
+        {
+          "rank": 45,
+          "symbol": "CRWD",
+          "sec_type": "STK",
+          "con_id": 370757467,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWD"
+        },
+        {
+          "rank": 46,
+          "symbol": "CRWV",
+          "sec_type": "STK",
+          "con_id": 771759702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWV"
+        },
+        {
+          "rank": 47,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        },
+        {
+          "rank": 48,
+          "symbol": "SGOV",
+          "sec_type": "STK",
+          "con_id": 424099317,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SGOV"
+        },
+        {
+          "rank": 49,
+          "symbol": "COST",
+          "sec_type": "STK",
+          "con_id": 272997,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COST"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 48,
+        "baseline_only_count": 2,
+        "candidate_only_count": 2,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": false,
+        "assessment": "OUTPUT_CHANGED_FILTER_MAY_HAVE_APPLIED"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 0.78
+    },
+    {
+      "test_name": "average_dollar_volume_min_20m",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "avgUsdVolumeAbove",
+          "value": "20000000"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "SPY",
+        "ANT",
+        "QQQ",
+        "NVDA",
+        "MU",
+        "SPCX",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "IWM",
+        "INTC",
+        "SOXL",
+        "GOOG",
+        "VOO",
+        "IVV",
+        "TSM",
+        "SOXS",
+        "SMH",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "HYG",
+        "TQQQ",
+        "LLY",
+        "TLT",
+        "SNDK",
+        "SOXX",
+        "LQD",
+        "PANW",
+        "LITE",
+        "BE",
+        "GLD",
+        "MRNA",
+        "V",
+        "SQQQ",
+        "WMT",
+        "WDC",
+        "STX",
+        "SKHY",
+        "BRK B",
+        "DELL",
+        "CSCO",
+        "CRWD",
+        "CRWV",
+        "GEV"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "SPY",
+          "sec_type": "STK",
+          "con_id": 756733,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPY"
+        },
+        {
+          "rank": 1,
+          "symbol": "ANT",
+          "sec_type": "STK",
+          "con_id": 943990769,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ANT"
+        },
+        {
+          "rank": 2,
+          "symbol": "QQQ",
+          "sec_type": "STK",
+          "con_id": 320227571,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QQQ"
+        },
+        {
+          "rank": 3,
+          "symbol": "NVDA",
+          "sec_type": "STK",
+          "con_id": 4815747,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NVDA"
+        },
+        {
+          "rank": 4,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 5,
+          "symbol": "SPCX",
+          "sec_type": "STK",
+          "con_id": 890493863,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPCX"
+        },
+        {
+          "rank": 6,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 7,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 8,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 9,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 10,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 11,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 12,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 13,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 14,
+          "symbol": "IWM",
+          "sec_type": "STK",
+          "con_id": 9579970,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IWM"
+        },
+        {
+          "rank": 15,
+          "symbol": "INTC",
+          "sec_type": "STK",
+          "con_id": 270639,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "INTC"
+        },
+        {
+          "rank": 16,
+          "symbol": "SOXL",
+          "sec_type": "STK",
+          "con_id": 73340487,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXL"
+        },
+        {
+          "rank": 17,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 18,
+          "symbol": "VOO",
+          "sec_type": "STK",
+          "con_id": 136155102,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "VOO"
+        },
+        {
+          "rank": 19,
+          "symbol": "IVV",
+          "sec_type": "STK",
+          "con_id": 8991352,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IVV"
+        },
+        {
+          "rank": 20,
+          "symbol": "TSM",
+          "sec_type": "STK",
+          "con_id": 6223250,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSM"
+        },
+        {
+          "rank": 21,
+          "symbol": "SOXS",
+          "sec_type": "STK",
+          "con_id": 892340391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXS"
+        },
+        {
+          "rank": 22,
+          "symbol": "SMH",
+          "sec_type": "STK",
+          "con_id": 229725622,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SMH"
+        },
+        {
+          "rank": 23,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 24,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 25,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 26,
+          "symbol": "HYG",
+          "sec_type": "STK",
+          "con_id": 43652089,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "HYG"
+        },
+        {
+          "rank": 27,
+          "symbol": "TQQQ",
+          "sec_type": "STK",
+          "con_id": 72539702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TQQQ"
+        },
+        {
+          "rank": 28,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 29,
+          "symbol": "TLT",
+          "sec_type": "STK",
+          "con_id": 15547841,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TLT"
+        },
+        {
+          "rank": 30,
+          "symbol": "SNDK",
+          "sec_type": "STK",
+          "con_id": 760250490,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SNDK"
+        },
+        {
+          "rank": 31,
+          "symbol": "SOXX",
+          "sec_type": "STK",
+          "con_id": 12658194,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXX"
+        },
+        {
+          "rank": 32,
+          "symbol": "LQD",
+          "sec_type": "STK",
+          "con_id": 15547816,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LQD"
+        },
+        {
+          "rank": 33,
+          "symbol": "PANW",
+          "sec_type": "STK",
+          "con_id": 110619459,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PANW"
+        },
+        {
+          "rank": 34,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 35,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 36,
+          "symbol": "GLD",
+          "sec_type": "STK",
+          "con_id": 51529211,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GLD"
+        },
+        {
+          "rank": 37,
+          "symbol": "MRNA",
+          "sec_type": "STK",
+          "con_id": 344809106,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRNA"
+        },
+        {
+          "rank": 38,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 39,
+          "symbol": "SQQQ",
+          "sec_type": "STK",
+          "con_id": 831082828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SQQQ"
+        },
+        {
+          "rank": 40,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 41,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 42,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 43,
+          "symbol": "SKHY",
+          "sec_type": "STK",
+          "con_id": 899700992,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SKHY"
+        },
+        {
+          "rank": 44,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 45,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 46,
+          "symbol": "CSCO",
+          "sec_type": "STK",
+          "con_id": 268084,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CSCO"
+        },
+        {
+          "rank": 47,
+          "symbol": "CRWD",
+          "sec_type": "STK",
+          "con_id": 370757467,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWD"
+        },
+        {
+          "rank": 48,
+          "symbol": "CRWV",
+          "sec_type": "STK",
+          "con_id": 771759702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWV"
+        },
+        {
+          "rank": 49,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 50,
+        "baseline_only_count": 0,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": true,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "NO_OBSERVABLE_DIFFERENCE_IN_TOP_RESULTS"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 0.78
+    },
+    {
+      "test_name": "price_min_5",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "priceAbove",
+          "value": "5"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "SPY",
+        "ANT",
+        "QQQ",
+        "NVDA",
+        "MU",
+        "SPCX",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "IWM",
+        "INTC",
+        "SOXL",
+        "GOOG",
+        "VOO",
+        "IVV",
+        "TSM",
+        "SOXS",
+        "SMH",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "HYG",
+        "TQQQ",
+        "LLY",
+        "TLT",
+        "SNDK",
+        "SOXX",
+        "LQD",
+        "PANW",
+        "LITE",
+        "BE",
+        "GLD",
+        "MRNA",
+        "V",
+        "SQQQ",
+        "WMT",
+        "WDC",
+        "STX",
+        "SKHY",
+        "BRK B",
+        "DELL",
+        "CSCO",
+        "CRWD",
+        "CRWV",
+        "GEV"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "SPY",
+          "sec_type": "STK",
+          "con_id": 756733,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPY"
+        },
+        {
+          "rank": 1,
+          "symbol": "ANT",
+          "sec_type": "STK",
+          "con_id": 943990769,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ANT"
+        },
+        {
+          "rank": 2,
+          "symbol": "QQQ",
+          "sec_type": "STK",
+          "con_id": 320227571,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QQQ"
+        },
+        {
+          "rank": 3,
+          "symbol": "NVDA",
+          "sec_type": "STK",
+          "con_id": 4815747,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NVDA"
+        },
+        {
+          "rank": 4,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 5,
+          "symbol": "SPCX",
+          "sec_type": "STK",
+          "con_id": 890493863,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPCX"
+        },
+        {
+          "rank": 6,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 7,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 8,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 9,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 10,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 11,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 12,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 13,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 14,
+          "symbol": "IWM",
+          "sec_type": "STK",
+          "con_id": 9579970,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IWM"
+        },
+        {
+          "rank": 15,
+          "symbol": "INTC",
+          "sec_type": "STK",
+          "con_id": 270639,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "INTC"
+        },
+        {
+          "rank": 16,
+          "symbol": "SOXL",
+          "sec_type": "STK",
+          "con_id": 73340487,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXL"
+        },
+        {
+          "rank": 17,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 18,
+          "symbol": "VOO",
+          "sec_type": "STK",
+          "con_id": 136155102,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "VOO"
+        },
+        {
+          "rank": 19,
+          "symbol": "IVV",
+          "sec_type": "STK",
+          "con_id": 8991352,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IVV"
+        },
+        {
+          "rank": 20,
+          "symbol": "TSM",
+          "sec_type": "STK",
+          "con_id": 6223250,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSM"
+        },
+        {
+          "rank": 21,
+          "symbol": "SOXS",
+          "sec_type": "STK",
+          "con_id": 892340391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXS"
+        },
+        {
+          "rank": 22,
+          "symbol": "SMH",
+          "sec_type": "STK",
+          "con_id": 229725622,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SMH"
+        },
+        {
+          "rank": 23,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 24,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 25,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 26,
+          "symbol": "HYG",
+          "sec_type": "STK",
+          "con_id": 43652089,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "HYG"
+        },
+        {
+          "rank": 27,
+          "symbol": "TQQQ",
+          "sec_type": "STK",
+          "con_id": 72539702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TQQQ"
+        },
+        {
+          "rank": 28,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 29,
+          "symbol": "TLT",
+          "sec_type": "STK",
+          "con_id": 15547841,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TLT"
+        },
+        {
+          "rank": 30,
+          "symbol": "SNDK",
+          "sec_type": "STK",
+          "con_id": 760250490,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SNDK"
+        },
+        {
+          "rank": 31,
+          "symbol": "SOXX",
+          "sec_type": "STK",
+          "con_id": 12658194,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXX"
+        },
+        {
+          "rank": 32,
+          "symbol": "LQD",
+          "sec_type": "STK",
+          "con_id": 15547816,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LQD"
+        },
+        {
+          "rank": 33,
+          "symbol": "PANW",
+          "sec_type": "STK",
+          "con_id": 110619459,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PANW"
+        },
+        {
+          "rank": 34,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 35,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 36,
+          "symbol": "GLD",
+          "sec_type": "STK",
+          "con_id": 51529211,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GLD"
+        },
+        {
+          "rank": 37,
+          "symbol": "MRNA",
+          "sec_type": "STK",
+          "con_id": 344809106,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRNA"
+        },
+        {
+          "rank": 38,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 39,
+          "symbol": "SQQQ",
+          "sec_type": "STK",
+          "con_id": 831082828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SQQQ"
+        },
+        {
+          "rank": 40,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 41,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 42,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 43,
+          "symbol": "SKHY",
+          "sec_type": "STK",
+          "con_id": 899700992,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SKHY"
+        },
+        {
+          "rank": 44,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 45,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 46,
+          "symbol": "CSCO",
+          "sec_type": "STK",
+          "con_id": 268084,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CSCO"
+        },
+        {
+          "rank": 47,
+          "symbol": "CRWD",
+          "sec_type": "STK",
+          "con_id": 370757467,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWD"
+        },
+        {
+          "rank": 48,
+          "symbol": "CRWV",
+          "sec_type": "STK",
+          "con_id": 771759702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWV"
+        },
+        {
+          "rank": 49,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 50,
+        "baseline_only_count": 0,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": true,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "NO_OBSERVABLE_DIFFERENCE_IN_TOP_RESULTS"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 0.69
+    },
+    {
+      "test_name": "ema200_range_minus30_to_plus15",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "lastVsEMAChangeRatio200Above",
+          "value": "-30"
+        },
+        {
+          "tag": "lastVsEMAChangeRatio200Below",
+          "value": "15"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "SPY",
+        "QQQ",
+        "MU",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "IWM",
+        "GOOG",
+        "VOO",
+        "IVV",
+        "TSM",
+        "SMH",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "HYG",
+        "TQQQ",
+        "LLY",
+        "TLT",
+        "SOXX",
+        "LQD",
+        "LITE",
+        "BE",
+        "GLD",
+        "V",
+        "SQQQ",
+        "WMT",
+        "WDC",
+        "STX",
+        "BRK B",
+        "DELL",
+        "GEV",
+        "SGOV",
+        "COST",
+        "NFLX",
+        "APP",
+        "AMAT",
+        "JPM",
+        "ASML",
+        "COHR",
+        "LRCX",
+        "UNH",
+        "XLF",
+        "TXN",
+        "XOM"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "SPY",
+          "sec_type": "STK",
+          "con_id": 756733,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPY"
+        },
+        {
+          "rank": 1,
+          "symbol": "QQQ",
+          "sec_type": "STK",
+          "con_id": 320227571,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QQQ"
+        },
+        {
+          "rank": 2,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 3,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 4,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 5,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 6,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 7,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 8,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 9,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 10,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 11,
+          "symbol": "IWM",
+          "sec_type": "STK",
+          "con_id": 9579970,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IWM"
+        },
+        {
+          "rank": 12,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 13,
+          "symbol": "VOO",
+          "sec_type": "STK",
+          "con_id": 136155102,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "VOO"
+        },
+        {
+          "rank": 14,
+          "symbol": "IVV",
+          "sec_type": "STK",
+          "con_id": 8991352,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IVV"
+        },
+        {
+          "rank": 15,
+          "symbol": "TSM",
+          "sec_type": "STK",
+          "con_id": 6223250,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSM"
+        },
+        {
+          "rank": 16,
+          "symbol": "SMH",
+          "sec_type": "STK",
+          "con_id": 229725622,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SMH"
+        },
+        {
+          "rank": 17,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 18,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 19,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 20,
+          "symbol": "HYG",
+          "sec_type": "STK",
+          "con_id": 43652089,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "HYG"
+        },
+        {
+          "rank": 21,
+          "symbol": "TQQQ",
+          "sec_type": "STK",
+          "con_id": 72539702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TQQQ"
+        },
+        {
+          "rank": 22,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 23,
+          "symbol": "TLT",
+          "sec_type": "STK",
+          "con_id": 15547841,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TLT"
+        },
+        {
+          "rank": 24,
+          "symbol": "SOXX",
+          "sec_type": "STK",
+          "con_id": 12658194,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXX"
+        },
+        {
+          "rank": 25,
+          "symbol": "LQD",
+          "sec_type": "STK",
+          "con_id": 15547816,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LQD"
+        },
+        {
+          "rank": 26,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 27,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 28,
+          "symbol": "GLD",
+          "sec_type": "STK",
+          "con_id": 51529211,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GLD"
+        },
+        {
+          "rank": 29,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 30,
+          "symbol": "SQQQ",
+          "sec_type": "STK",
+          "con_id": 831082828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SQQQ"
+        },
+        {
+          "rank": 31,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 32,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 33,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 34,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 35,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 36,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        },
+        {
+          "rank": 37,
+          "symbol": "SGOV",
+          "sec_type": "STK",
+          "con_id": 424099317,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SGOV"
+        },
+        {
+          "rank": 38,
+          "symbol": "COST",
+          "sec_type": "STK",
+          "con_id": 272997,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COST"
+        },
+        {
+          "rank": 39,
+          "symbol": "NFLX",
+          "sec_type": "STK",
+          "con_id": 15124833,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NFLX"
+        },
+        {
+          "rank": 40,
+          "symbol": "APP",
+          "sec_type": "STK",
+          "con_id": 481863646,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "APP"
+        },
+        {
+          "rank": 41,
+          "symbol": "AMAT",
+          "sec_type": "STK",
+          "con_id": 266093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMAT"
+        },
+        {
+          "rank": 42,
+          "symbol": "JPM",
+          "sec_type": "STK",
+          "con_id": 1520593,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "JPM"
+        },
+        {
+          "rank": 43,
+          "symbol": "ASML",
+          "sec_type": "STK",
+          "con_id": 117902840,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ASML"
+        },
+        {
+          "rank": 44,
+          "symbol": "COHR",
+          "sec_type": "STK",
+          "con_id": 584127832,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COHR"
+        },
+        {
+          "rank": 45,
+          "symbol": "LRCX",
+          "sec_type": "STK",
+          "con_id": 732440574,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LRCX"
+        },
+        {
+          "rank": 46,
+          "symbol": "UNH",
+          "sec_type": "STK",
+          "con_id": 13272,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "UNH"
+        },
+        {
+          "rank": 47,
+          "symbol": "XLF",
+          "sec_type": "STK",
+          "con_id": 4215220,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "XLF"
+        },
+        {
+          "rank": 48,
+          "symbol": "TXN",
+          "sec_type": "STK",
+          "con_id": 13096,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TXN"
+        },
+        {
+          "rank": 49,
+          "symbol": "XOM",
+          "sec_type": "STK",
+          "con_id": 895178251,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "XOM"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 37,
+        "baseline_only_count": 13,
+        "candidate_only_count": 13,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": false,
+        "assessment": "OUTPUT_CHANGED_FILTER_MAY_HAVE_APPLIED"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 0.64
+    },
+    {
+      "test_name": "six_month_performance_below_minus10",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "histPerfRatio6mBelow",
+          "value": "-10"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "QQQ",
+        "NVDA",
+        "MU",
+        "SPCX",
+        "AMD",
+        "GOOGL",
+        "IWM",
+        "INTC",
+        "SOXL",
+        "GOOG",
+        "TSM",
+        "SMH",
+        "MRVL",
+        "ORCL",
+        "TQQQ",
+        "SNDK",
+        "SOXX",
+        "LITE",
+        "BE",
+        "GLD",
+        "WDC",
+        "STX",
+        "DELL",
+        "CRWV",
+        "GEV",
+        "NFLX",
+        "AMAT",
+        "JPM",
+        "NBIS",
+        "ASML",
+        "COHR",
+        "LRCX",
+        "UNH",
+        "TXN",
+        "QCOM",
+        "EWY",
+        "XLK",
+        "GS",
+        "CAT",
+        "BAC",
+        "GDX",
+        "KLAC",
+        "ADI",
+        "DRAM",
+        "EEM",
+        "IBIT",
+        "MSTR",
+        "EWZ",
+        "XLI",
+        "BA"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "QQQ",
+          "sec_type": "STK",
+          "con_id": 320227571,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QQQ"
+        },
+        {
+          "rank": 1,
+          "symbol": "NVDA",
+          "sec_type": "STK",
+          "con_id": 4815747,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NVDA"
+        },
+        {
+          "rank": 2,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 3,
+          "symbol": "SPCX",
+          "sec_type": "STK",
+          "con_id": 890493863,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SPCX"
+        },
+        {
+          "rank": 4,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 5,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 6,
+          "symbol": "IWM",
+          "sec_type": "STK",
+          "con_id": 9579970,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IWM"
+        },
+        {
+          "rank": 7,
+          "symbol": "INTC",
+          "sec_type": "STK",
+          "con_id": 270639,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "INTC"
+        },
+        {
+          "rank": 8,
+          "symbol": "SOXL",
+          "sec_type": "STK",
+          "con_id": 73340487,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXL"
+        },
+        {
+          "rank": 9,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 10,
+          "symbol": "TSM",
+          "sec_type": "STK",
+          "con_id": 6223250,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSM"
+        },
+        {
+          "rank": 11,
+          "symbol": "SMH",
+          "sec_type": "STK",
+          "con_id": 229725622,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SMH"
+        },
+        {
+          "rank": 12,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 13,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 14,
+          "symbol": "TQQQ",
+          "sec_type": "STK",
+          "con_id": 72539702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TQQQ"
+        },
+        {
+          "rank": 15,
+          "symbol": "SNDK",
+          "sec_type": "STK",
+          "con_id": 760250490,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SNDK"
+        },
+        {
+          "rank": 16,
+          "symbol": "SOXX",
+          "sec_type": "STK",
+          "con_id": 12658194,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "SOXX"
+        },
+        {
+          "rank": 17,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 18,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 19,
+          "symbol": "GLD",
+          "sec_type": "STK",
+          "con_id": 51529211,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GLD"
+        },
+        {
+          "rank": 20,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 21,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 22,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 23,
+          "symbol": "CRWV",
+          "sec_type": "STK",
+          "con_id": 771759702,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CRWV"
+        },
+        {
+          "rank": 24,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        },
+        {
+          "rank": 25,
+          "symbol": "NFLX",
+          "sec_type": "STK",
+          "con_id": 15124833,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NFLX"
+        },
+        {
+          "rank": 26,
+          "symbol": "AMAT",
+          "sec_type": "STK",
+          "con_id": 266093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMAT"
+        },
+        {
+          "rank": 27,
+          "symbol": "JPM",
+          "sec_type": "STK",
+          "con_id": 1520593,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "JPM"
+        },
+        {
+          "rank": 28,
+          "symbol": "NBIS",
+          "sec_type": "STK",
+          "con_id": 88819736,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NBIS"
+        },
+        {
+          "rank": 29,
+          "symbol": "ASML",
+          "sec_type": "STK",
+          "con_id": 117902840,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ASML"
+        },
+        {
+          "rank": 30,
+          "symbol": "COHR",
+          "sec_type": "STK",
+          "con_id": 584127832,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COHR"
+        },
+        {
+          "rank": 31,
+          "symbol": "LRCX",
+          "sec_type": "STK",
+          "con_id": 732440574,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LRCX"
+        },
+        {
+          "rank": 32,
+          "symbol": "UNH",
+          "sec_type": "STK",
+          "con_id": 13272,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "UNH"
+        },
+        {
+          "rank": 33,
+          "symbol": "TXN",
+          "sec_type": "STK",
+          "con_id": 13096,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TXN"
+        },
+        {
+          "rank": 34,
+          "symbol": "QCOM",
+          "sec_type": "STK",
+          "con_id": 273544,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QCOM"
+        },
+        {
+          "rank": 35,
+          "symbol": "EWY",
+          "sec_type": "STK",
+          "con_id": 10753248,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "EWY"
+        },
+        {
+          "rank": 36,
+          "symbol": "XLK",
+          "sec_type": "STK",
+          "con_id": 4215230,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "XLK"
+        },
+        {
+          "rank": 37,
+          "symbol": "GS",
+          "sec_type": "STK",
+          "con_id": 4627828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GS"
+        },
+        {
+          "rank": 38,
+          "symbol": "CAT",
+          "sec_type": "STK",
+          "con_id": 5437,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CAT"
+        },
+        {
+          "rank": 39,
+          "symbol": "BAC",
+          "sec_type": "STK",
+          "con_id": 10098,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BAC"
+        },
+        {
+          "rank": 40,
+          "symbol": "GDX",
+          "sec_type": "STK",
+          "con_id": 229726316,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GDX"
+        },
+        {
+          "rank": 41,
+          "symbol": "KLAC",
+          "sec_type": "STK",
+          "con_id": 270957,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "KLAC"
+        },
+        {
+          "rank": 42,
+          "symbol": "ADI",
+          "sec_type": "STK",
+          "con_id": 4157,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ADI"
+        },
+        {
+          "rank": 43,
+          "symbol": "DRAM",
+          "sec_type": "STK",
+          "con_id": 870556708,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DRAM"
+        },
+        {
+          "rank": 44,
+          "symbol": "EEM",
+          "sec_type": "STK",
+          "con_id": 6604766,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "EEM"
+        },
+        {
+          "rank": 45,
+          "symbol": "IBIT",
+          "sec_type": "STK",
+          "con_id": 677037673,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IBIT"
+        },
+        {
+          "rank": 46,
+          "symbol": "MSTR",
+          "sec_type": "STK",
+          "con_id": 272110,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSTR"
+        },
+        {
+          "rank": 47,
+          "symbol": "EWZ",
+          "sec_type": "STK",
+          "con_id": 10753244,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "EWZ"
+        },
+        {
+          "rank": 48,
+          "symbol": "XLI",
+          "sec_type": "STK",
+          "con_id": 4215227,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "XLI"
+        },
+        {
+          "rank": 49,
+          "symbol": "BA",
+          "sec_type": "STK",
+          "con_id": 4762,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BA"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 25,
+        "baseline_only_count": 25,
+        "candidate_only_count": 25,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": false,
+        "assessment": "OUTPUT_CHANGED_FILTER_MAY_HAVE_APPLIED"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 1.05
+    },
+    {
+      "test_name": "combined_core_universe",
+      "group": "CORE_API",
+      "tag_values": [
+        {
+          "tag": "stkTypes",
+          "value": "inc:CORP"
+        },
+        {
+          "tag": "marketCapAbove1e6",
+          "value": "2000"
+        },
+        {
+          "tag": "avgUsdVolumeAbove",
+          "value": "20000000"
+        },
+        {
+          "tag": "priceAbove",
+          "value": "5"
+        },
+        {
+          "tag": "lastVsEMAChangeRatio200Above",
+          "value": "-30"
+        },
+        {
+          "tag": "lastVsEMAChangeRatio200Below",
+          "value": "15"
+        }
+      ],
+      "status": "COMPLETED_WITH_RESULTS",
+      "scanner_data_end_received": true,
+      "result_count": 50,
+      "symbols": [
+        "MU",
+        "AAPL",
+        "TSLA",
+        "AMD",
+        "META",
+        "MSFT",
+        "AMZN",
+        "AVGO",
+        "GOOGL",
+        "GOOG",
+        "MRVL",
+        "PLTR",
+        "ORCL",
+        "LLY",
+        "LITE",
+        "BE",
+        "V",
+        "WMT",
+        "WDC",
+        "STX",
+        "BRK B",
+        "DELL",
+        "GEV",
+        "COST",
+        "NFLX",
+        "APP",
+        "AMAT",
+        "JPM",
+        "ASML",
+        "COHR",
+        "LRCX",
+        "UNH",
+        "TXN",
+        "XOM",
+        "JNJ",
+        "MA",
+        "QCOM",
+        "GS",
+        "CAT",
+        "BAC",
+        "KO",
+        "KLAC",
+        "HD",
+        "CVX",
+        "MDT",
+        "PG",
+        "MCD",
+        "GE",
+        "ADI",
+        "IBM"
+      ],
+      "contracts": [
+        {
+          "rank": 0,
+          "symbol": "MU",
+          "sec_type": "STK",
+          "con_id": 9939,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MU"
+        },
+        {
+          "rank": 1,
+          "symbol": "AAPL",
+          "sec_type": "STK",
+          "con_id": 265598,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AAPL"
+        },
+        {
+          "rank": 2,
+          "symbol": "TSLA",
+          "sec_type": "STK",
+          "con_id": 76792991,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TSLA"
+        },
+        {
+          "rank": 3,
+          "symbol": "AMD",
+          "sec_type": "STK",
+          "con_id": 4391,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMD"
+        },
+        {
+          "rank": 4,
+          "symbol": "META",
+          "sec_type": "STK",
+          "con_id": 107113386,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "META"
+        },
+        {
+          "rank": 5,
+          "symbol": "MSFT",
+          "sec_type": "STK",
+          "con_id": 272093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MSFT"
+        },
+        {
+          "rank": 6,
+          "symbol": "AMZN",
+          "sec_type": "STK",
+          "con_id": 3691937,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMZN"
+        },
+        {
+          "rank": 7,
+          "symbol": "AVGO",
+          "sec_type": "STK",
+          "con_id": 313130367,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AVGO"
+        },
+        {
+          "rank": 8,
+          "symbol": "GOOGL",
+          "sec_type": "STK",
+          "con_id": 208813719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOGL"
+        },
+        {
+          "rank": 9,
+          "symbol": "GOOG",
+          "sec_type": "STK",
+          "con_id": 208813720,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GOOG"
+        },
+        {
+          "rank": 10,
+          "symbol": "MRVL",
+          "sec_type": "STK",
+          "con_id": 483492393,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MRVL"
+        },
+        {
+          "rank": 11,
+          "symbol": "PLTR",
+          "sec_type": "STK",
+          "con_id": 444857009,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PLTR"
+        },
+        {
+          "rank": 12,
+          "symbol": "ORCL",
+          "sec_type": "STK",
+          "con_id": 272800,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ORCL"
+        },
+        {
+          "rank": 13,
+          "symbol": "LLY",
+          "sec_type": "STK",
+          "con_id": 9160,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LLY"
+        },
+        {
+          "rank": 14,
+          "symbol": "LITE",
+          "sec_type": "STK",
+          "con_id": 201113895,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LITE"
+        },
+        {
+          "rank": 15,
+          "symbol": "BE",
+          "sec_type": "STK",
+          "con_id": 326398514,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BE"
+        },
+        {
+          "rank": 16,
+          "symbol": "V",
+          "sec_type": "STK",
+          "con_id": 49462172,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "V"
+        },
+        {
+          "rank": 17,
+          "symbol": "WMT",
+          "sec_type": "STK",
+          "con_id": 13824,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WMT"
+        },
+        {
+          "rank": 18,
+          "symbol": "WDC",
+          "sec_type": "STK",
+          "con_id": 13681,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "WDC"
+        },
+        {
+          "rank": 19,
+          "symbol": "STX",
+          "sec_type": "STK",
+          "con_id": 491932113,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "STX"
+        },
+        {
+          "rank": 20,
+          "symbol": "BRK B",
+          "sec_type": "STK",
+          "con_id": 72063691,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BRK B"
+        },
+        {
+          "rank": 21,
+          "symbol": "DELL",
+          "sec_type": "STK",
+          "con_id": 346218218,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "DELL"
+        },
+        {
+          "rank": 22,
+          "symbol": "GEV",
+          "sec_type": "STK",
+          "con_id": 691984365,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GEV"
+        },
+        {
+          "rank": 23,
+          "symbol": "COST",
+          "sec_type": "STK",
+          "con_id": 272997,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COST"
+        },
+        {
+          "rank": 24,
+          "symbol": "NFLX",
+          "sec_type": "STK",
+          "con_id": 15124833,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "NFLX"
+        },
+        {
+          "rank": 25,
+          "symbol": "APP",
+          "sec_type": "STK",
+          "con_id": 481863646,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "APP"
+        },
+        {
+          "rank": 26,
+          "symbol": "AMAT",
+          "sec_type": "STK",
+          "con_id": 266093,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "AMAT"
+        },
+        {
+          "rank": 27,
+          "symbol": "JPM",
+          "sec_type": "STK",
+          "con_id": 1520593,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "JPM"
+        },
+        {
+          "rank": 28,
+          "symbol": "ASML",
+          "sec_type": "STK",
+          "con_id": 117902840,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ASML"
+        },
+        {
+          "rank": 29,
+          "symbol": "COHR",
+          "sec_type": "STK",
+          "con_id": 584127832,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "COHR"
+        },
+        {
+          "rank": 30,
+          "symbol": "LRCX",
+          "sec_type": "STK",
+          "con_id": 732440574,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "LRCX"
+        },
+        {
+          "rank": 31,
+          "symbol": "UNH",
+          "sec_type": "STK",
+          "con_id": 13272,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "UNH"
+        },
+        {
+          "rank": 32,
+          "symbol": "TXN",
+          "sec_type": "STK",
+          "con_id": 13096,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "TXN"
+        },
+        {
+          "rank": 33,
+          "symbol": "XOM",
+          "sec_type": "STK",
+          "con_id": 895178251,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "XOM"
+        },
+        {
+          "rank": 34,
+          "symbol": "JNJ",
+          "sec_type": "STK",
+          "con_id": 8719,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "JNJ"
+        },
+        {
+          "rank": 35,
+          "symbol": "MA",
+          "sec_type": "STK",
+          "con_id": 38685693,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MA"
+        },
+        {
+          "rank": 36,
+          "symbol": "QCOM",
+          "sec_type": "STK",
+          "con_id": 273544,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "QCOM"
+        },
+        {
+          "rank": 37,
+          "symbol": "GS",
+          "sec_type": "STK",
+          "con_id": 4627828,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GS"
+        },
+        {
+          "rank": 38,
+          "symbol": "CAT",
+          "sec_type": "STK",
+          "con_id": 5437,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CAT"
+        },
+        {
+          "rank": 39,
+          "symbol": "BAC",
+          "sec_type": "STK",
+          "con_id": 10098,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "BAC"
+        },
+        {
+          "rank": 40,
+          "symbol": "KO",
+          "sec_type": "STK",
+          "con_id": 8894,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "KO"
+        },
+        {
+          "rank": 41,
+          "symbol": "KLAC",
+          "sec_type": "STK",
+          "con_id": 270957,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "KLAC"
+        },
+        {
+          "rank": 42,
+          "symbol": "HD",
+          "sec_type": "STK",
+          "con_id": 7930,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "HD"
+        },
+        {
+          "rank": 43,
+          "symbol": "CVX",
+          "sec_type": "STK",
+          "con_id": 5684,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "CVX"
+        },
+        {
+          "rank": 44,
+          "symbol": "MDT",
+          "sec_type": "STK",
+          "con_id": 181387075,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MDT"
+        },
+        {
+          "rank": 45,
+          "symbol": "PG",
+          "sec_type": "STK",
+          "con_id": 11054,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "PG"
+        },
+        {
+          "rank": 46,
+          "symbol": "MCD",
+          "sec_type": "STK",
+          "con_id": 9408,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "MCD"
+        },
+        {
+          "rank": 47,
+          "symbol": "GE",
+          "sec_type": "STK",
+          "con_id": 498843743,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "GE"
+        },
+        {
+          "rank": 48,
+          "symbol": "ADI",
+          "sec_type": "STK",
+          "con_id": 4157,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "ADI"
+        },
+        {
+          "rank": 49,
+          "symbol": "IBM",
+          "sec_type": "STK",
+          "con_id": 8314,
+          "exchange": "SMART",
+          "primary_exchange": "",
+          "currency": "USD",
+          "local_symbol": "IBM"
+        }
+      ],
+      "errors": [],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 50,
+        "overlap_count": 23,
+        "baseline_only_count": 27,
+        "candidate_only_count": 27,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": false,
+        "assessment": "OUTPUT_CHANGED_FILTER_MAY_HAVE_APPLIED"
+      },
+      "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+      "elapsed_seconds": 1.14
+    }
+  ],
+  "restricted_ui_financial_probes": [
+    {
+      "test_name": "ui_probe_pe_below_25",
+      "group": "UI_RESTRICTED_EXPERIMENTAL",
+      "tag_values": [
+        {
+          "tag": "maxPeRatio",
+          "value": "25"
+        }
+      ],
+      "status": "ERROR",
+      "scanner_data_end_received": false,
+      "result_count": 0,
+      "symbols": [],
+      "contracts": [],
+      "errors": [
+        {
+          "req_id": 8108,
+          "code": 162,
+          "message": "Historical Market Data Service error message:Scanner filter maxPeRatio is disabled.",
+          "advanced_reject": null,
+          "time_utc": "2026-12-16T13:09:44.611069+00:00"
+        }
+      ],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 0,
+        "overlap_count": 0,
+        "baseline_only_count": 50,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "INCONCLUSIVE"
+      },
+      "interpretation": "IBKR returned an error; inspect the exact code/message.",
+      "elapsed_seconds": 20.01
+    },
+    {
+      "test_name": "ui_probe_pb_below_3",
+      "group": "UI_RESTRICTED_EXPERIMENTAL",
+      "tag_values": [
+        {
+          "tag": "maxPrice2Bk",
+          "value": "3"
+        }
+      ],
+      "status": "ERROR",
+      "scanner_data_end_received": false,
+      "result_count": 0,
+      "symbols": [],
+      "contracts": [],
+      "errors": [
+        {
+          "req_id": 8109,
+          "code": 162,
+          "message": "Historical Market Data Service error message:Scanner filter maxPrice2Bk is disabled.",
+          "advanced_reject": null,
+          "time_utc": "2026-12-16T13:10:07.370171+00:00"
+        }
+      ],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 0,
+        "overlap_count": 0,
+        "baseline_only_count": 50,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "INCONCLUSIVE"
+      },
+      "interpretation": "IBKR returned an error; inspect the exact code/message.",
+      "elapsed_seconds": 20.0
+    },
+    {
+      "test_name": "ui_probe_operating_margin_above_5",
+      "group": "UI_RESTRICTED_EXPERIMENTAL",
+      "tag_values": [
+        {
+          "tag": "operatingMarginTTMAbove",
+          "value": "5"
+        }
+      ],
+      "status": "ERROR",
+      "scanner_data_end_received": false,
+      "result_count": 0,
+      "symbols": [],
+      "contracts": [],
+      "errors": [
+        {
+          "req_id": 8110,
+          "code": 162,
+          "message": "Historical Market Data Service error message:Scanner filter operatingMarginTTMAbove is disabled.",
+          "advanced_reject": null,
+          "time_utc": "2026-12-16T13:10:29.665485+00:00"
+        }
+      ],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 0,
+        "overlap_count": 0,
+        "baseline_only_count": 50,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "INCONCLUSIVE"
+      },
+      "interpretation": "IBKR returned an error; inspect the exact code/message.",
+      "elapsed_seconds": 20.02
+    },
+    {
+      "test_name": "ui_probe_revenue_growth_5y_above_5",
+      "group": "UI_RESTRICTED_EXPERIMENTAL",
+      "tag_values": [
+        {
+          "tag": "revGrowthRate5YAbove",
+          "value": "5"
+        }
+      ],
+      "status": "ERROR",
+      "scanner_data_end_received": false,
+      "result_count": 0,
+      "symbols": [],
+      "contracts": [],
+      "errors": [
+        {
+          "req_id": 8111,
+          "code": 162,
+          "message": "Historical Market Data Service error message:Scanner filter revGrowthRate5YAbove is disabled.",
+          "advanced_reject": null,
+          "time_utc": "2026-12-16T13:10:52.351590+00:00"
+        }
+      ],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 0,
+        "overlap_count": 0,
+        "baseline_only_count": 50,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "INCONCLUSIVE"
+      },
+      "interpretation": "IBKR returned an error; inspect the exact code/message.",
+      "elapsed_seconds": 20.0
+    },
+    {
+      "test_name": "ui_probe_roi_ttm_above_10",
+      "group": "UI_RESTRICTED_EXPERIMENTAL",
+      "tag_values": [
+        {
+          "tag": "returnOnInvestmentTTMAbove",
+          "value": "10"
+        }
+      ],
+      "status": "ERROR",
+      "scanner_data_end_received": false,
+      "result_count": 0,
+      "symbols": [],
+      "contracts": [],
+      "errors": [
+        {
+          "req_id": 8112,
+          "code": 162,
+          "message": "Historical Market Data Service error message:Scanner filter returnOnInvestmentTTMAbove is disabled.",
+          "advanced_reject": null,
+          "time_utc": "2026-12-16T13:11:14.711880+00:00"
+        }
+      ],
+      "warnings": [],
+      "baseline_comparison": {
+        "available": true,
+        "baseline_count": 50,
+        "candidate_unique_count": 0,
+        "overlap_count": 0,
+        "baseline_only_count": 50,
+        "candidate_only_count": 0,
+        "same_symbol_set_as_baseline": false,
+        "candidate_is_subset_of_baseline": true,
+        "assessment": "INCONCLUSIVE"
+      },
+      "interpretation": "IBKR returned an error; inspect the exact code/message.",
+      "elapsed_seconds": 20.0
+    }
+  ],
+  "baseline_repeat_end": {
+    "test_name": "baseline_repeat_end",
+    "group": "CONTROL",
+    "tag_values": [],
+    "status": "COMPLETED_WITH_RESULTS",
+    "scanner_data_end_received": true,
+    "result_count": 50,
+    "symbols": [
+      "SPY",
+      "ANT",
+      "QQQ",
+      "NVDA",
+      "MU",
+      "SPCX",
+      "AAPL",
+      "TSLA",
+      "AMD",
+      "META",
+      "MSFT",
+      "AMZN",
+      "AVGO",
+      "GOOGL",
+      "IWM",
+      "INTC",
+      "SOXL",
+      "GOOG",
+      "VOO",
+      "IVV",
+      "TSM",
+      "SOXS",
+      "SMH",
+      "MRVL",
+      "PLTR",
+      "ORCL",
+      "HYG",
+      "TQQQ",
+      "LLY",
+      "TLT",
+      "SNDK",
+      "SOXX",
+      "LQD",
+      "PANW",
+      "LITE",
+      "BE",
+      "GLD",
+      "MRNA",
+      "V",
+      "SQQQ",
+      "WMT",
+      "WDC",
+      "STX",
+      "SKHY",
+      "BRK B",
+      "DELL",
+      "CSCO",
+      "CRWV",
+      "CRWD",
+      "GEV"
+    ],
+    "contracts": [
+      {
+        "rank": 0,
+        "symbol": "SPY",
+        "sec_type": "STK",
+        "con_id": 756733,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SPY"
+      },
+      {
+        "rank": 1,
+        "symbol": "ANT",
+        "sec_type": "STK",
+        "con_id": 943990769,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "ANT"
+      },
+      {
+        "rank": 2,
+        "symbol": "QQQ",
+        "sec_type": "STK",
+        "con_id": 320227571,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "QQQ"
+      },
+      {
+        "rank": 3,
+        "symbol": "NVDA",
+        "sec_type": "STK",
+        "con_id": 4815747,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "NVDA"
+      },
+      {
+        "rank": 4,
+        "symbol": "MU",
+        "sec_type": "STK",
+        "con_id": 9939,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "MU"
+      },
+      {
+        "rank": 5,
+        "symbol": "SPCX",
+        "sec_type": "STK",
+        "con_id": 890493863,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SPCX"
+      },
+      {
+        "rank": 6,
+        "symbol": "AAPL",
+        "sec_type": "STK",
+        "con_id": 265598,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "AAPL"
+      },
+      {
+        "rank": 7,
+        "symbol": "TSLA",
+        "sec_type": "STK",
+        "con_id": 76792991,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "TSLA"
+      },
+      {
+        "rank": 8,
+        "symbol": "AMD",
+        "sec_type": "STK",
+        "con_id": 4391,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "AMD"
+      },
+      {
+        "rank": 9,
+        "symbol": "META",
+        "sec_type": "STK",
+        "con_id": 107113386,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "META"
+      },
+      {
+        "rank": 10,
+        "symbol": "MSFT",
+        "sec_type": "STK",
+        "con_id": 272093,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "MSFT"
+      },
+      {
+        "rank": 11,
+        "symbol": "AMZN",
+        "sec_type": "STK",
+        "con_id": 3691937,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "AMZN"
+      },
+      {
+        "rank": 12,
+        "symbol": "AVGO",
+        "sec_type": "STK",
+        "con_id": 313130367,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "AVGO"
+      },
+      {
+        "rank": 13,
+        "symbol": "GOOGL",
+        "sec_type": "STK",
+        "con_id": 208813719,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "GOOGL"
+      },
+      {
+        "rank": 14,
+        "symbol": "IWM",
+        "sec_type": "STK",
+        "con_id": 9579970,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "IWM"
+      },
+      {
+        "rank": 15,
+        "symbol": "INTC",
+        "sec_type": "STK",
+        "con_id": 270639,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "INTC"
+      },
+      {
+        "rank": 16,
+        "symbol": "SOXL",
+        "sec_type": "STK",
+        "con_id": 73340487,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SOXL"
+      },
+      {
+        "rank": 17,
+        "symbol": "GOOG",
+        "sec_type": "STK",
+        "con_id": 208813720,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "GOOG"
+      },
+      {
+        "rank": 18,
+        "symbol": "VOO",
+        "sec_type": "STK",
+        "con_id": 136155102,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "VOO"
+      },
+      {
+        "rank": 19,
+        "symbol": "IVV",
+        "sec_type": "STK",
+        "con_id": 8991352,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "IVV"
+      },
+      {
+        "rank": 20,
+        "symbol": "TSM",
+        "sec_type": "STK",
+        "con_id": 6223250,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "TSM"
+      },
+      {
+        "rank": 21,
+        "symbol": "SOXS",
+        "sec_type": "STK",
+        "con_id": 892340391,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SOXS"
+      },
+      {
+        "rank": 22,
+        "symbol": "SMH",
+        "sec_type": "STK",
+        "con_id": 229725622,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SMH"
+      },
+      {
+        "rank": 23,
+        "symbol": "MRVL",
+        "sec_type": "STK",
+        "con_id": 483492393,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "MRVL"
+      },
+      {
+        "rank": 24,
+        "symbol": "PLTR",
+        "sec_type": "STK",
+        "con_id": 444857009,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "PLTR"
+      },
+      {
+        "rank": 25,
+        "symbol": "ORCL",
+        "sec_type": "STK",
+        "con_id": 272800,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "ORCL"
+      },
+      {
+        "rank": 26,
+        "symbol": "HYG",
+        "sec_type": "STK",
+        "con_id": 43652089,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "HYG"
+      },
+      {
+        "rank": 27,
+        "symbol": "TQQQ",
+        "sec_type": "STK",
+        "con_id": 72539702,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "TQQQ"
+      },
+      {
+        "rank": 28,
+        "symbol": "LLY",
+        "sec_type": "STK",
+        "con_id": 9160,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "LLY"
+      },
+      {
+        "rank": 29,
+        "symbol": "TLT",
+        "sec_type": "STK",
+        "con_id": 15547841,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "TLT"
+      },
+      {
+        "rank": 30,
+        "symbol": "SNDK",
+        "sec_type": "STK",
+        "con_id": 760250490,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SNDK"
+      },
+      {
+        "rank": 31,
+        "symbol": "SOXX",
+        "sec_type": "STK",
+        "con_id": 12658194,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SOXX"
+      },
+      {
+        "rank": 32,
+        "symbol": "LQD",
+        "sec_type": "STK",
+        "con_id": 15547816,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "LQD"
+      },
+      {
+        "rank": 33,
+        "symbol": "PANW",
+        "sec_type": "STK",
+        "con_id": 110619459,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "PANW"
+      },
+      {
+        "rank": 34,
+        "symbol": "LITE",
+        "sec_type": "STK",
+        "con_id": 201113895,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "LITE"
+      },
+      {
+        "rank": 35,
+        "symbol": "BE",
+        "sec_type": "STK",
+        "con_id": 326398514,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "BE"
+      },
+      {
+        "rank": 36,
+        "symbol": "GLD",
+        "sec_type": "STK",
+        "con_id": 51529211,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "GLD"
+      },
+      {
+        "rank": 37,
+        "symbol": "MRNA",
+        "sec_type": "STK",
+        "con_id": 344809106,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "MRNA"
+      },
+      {
+        "rank": 38,
+        "symbol": "V",
+        "sec_type": "STK",
+        "con_id": 49462172,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "V"
+      },
+      {
+        "rank": 39,
+        "symbol": "SQQQ",
+        "sec_type": "STK",
+        "con_id": 831082828,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SQQQ"
+      },
+      {
+        "rank": 40,
+        "symbol": "WMT",
+        "sec_type": "STK",
+        "con_id": 13824,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "WMT"
+      },
+      {
+        "rank": 41,
+        "symbol": "WDC",
+        "sec_type": "STK",
+        "con_id": 13681,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "WDC"
+      },
+      {
+        "rank": 42,
+        "symbol": "STX",
+        "sec_type": "STK",
+        "con_id": 491932113,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "STX"
+      },
+      {
+        "rank": 43,
+        "symbol": "SKHY",
+        "sec_type": "STK",
+        "con_id": 899700992,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "SKHY"
+      },
+      {
+        "rank": 44,
+        "symbol": "BRK B",
+        "sec_type": "STK",
+        "con_id": 72063691,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "BRK B"
+      },
+      {
+        "rank": 45,
+        "symbol": "DELL",
+        "sec_type": "STK",
+        "con_id": 346218218,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "DELL"
+      },
+      {
+        "rank": 46,
+        "symbol": "CSCO",
+        "sec_type": "STK",
+        "con_id": 268084,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "CSCO"
+      },
+      {
+        "rank": 47,
+        "symbol": "CRWV",
+        "sec_type": "STK",
+        "con_id": 771759702,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "CRWV"
+      },
+      {
+        "rank": 48,
+        "symbol": "CRWD",
+        "sec_type": "STK",
+        "con_id": 370757467,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "CRWD"
+      },
+      {
+        "rank": 49,
+        "symbol": "GEV",
+        "sec_type": "STK",
+        "con_id": 691984365,
+        "exchange": "SMART",
+        "primary_exchange": "",
+        "currency": "USD",
+        "local_symbol": "GEV"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "baseline_comparison": {
+      "available": true,
+      "baseline_count": 50,
+      "candidate_unique_count": 50,
+      "overlap_count": 50,
+      "baseline_only_count": 0,
+      "candidate_only_count": 0,
+      "same_symbol_set_as_baseline": true,
+      "candidate_is_subset_of_baseline": true,
+      "assessment": "NO_OBSERVABLE_DIFFERENCE_IN_TOP_RESULTS"
+    },
+    "interpretation": "Response received. Compare symbols with baseline; this does not prove filter application.",
+    "elapsed_seconds": 0.89
+  },
+  "global_warnings": [],
+  "interpretation_rules": [
+    "An XML API FilterList entry is not sufficient by itself: its filter ID must also be listed for the US Stocks instrument.",
+    "A UI-only filter with REUTFUND entitlement metadata is experimental when sent through the API.",
+    "Lipper filters not listed for the US Stocks instrument are excluded from stock tests.",
+    "A successful scan does not prove a TagValue was applied; compare symbols with baseline and reproduce in TWS.",
+    "A completed empty scan is inconclusive; inspect errors and confirm thresholds/entitlements.",
+    "Scanner results contain contracts only, not financial ratio values.",
+    "No orders, positions, or account values were requested."
+  ],
+  "finished_utc": "2026-12-16T13:12:00.664078+00:00"
+}

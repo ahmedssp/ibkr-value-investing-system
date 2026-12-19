@@ -1,0 +1,19 @@
+[
+  {
+    "symbol": "NVDA",
+    "local_symbol": "NVDA",
+    "con_id": 4815747,
+    "sec_type": "STK",
+    "exchange": "SMART",
+    "primary_exchange": "NASDAQ",
+    "currency": "USD",
+    "long_name": "NVIDIA CORP",
+    "market_name": "NMS",
+    "industry": "Technology",
+    "category": "Semiconductors",
+    "subcategory": "Electronic Compo-Semicon",
+    "time_zone_id": "US/Eastern",
+    "valid_exchanges": "SMART,AMEX,NYSE,CBOE,PHLX,ISE,CHX,ARCA,NASDAQ,DRCTEDGE,BEX,BATS,EDGEA,BYX,IEX,EDGX,FOXRIVER,PEARL,NYSENAT,LTSE,MEMX,IBEOS,TPLUS0,PSX,T24X,TXSE,OVERNIGHT",
+    "min_tick": 0.01
+  }
+]

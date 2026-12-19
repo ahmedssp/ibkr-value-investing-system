@@ -1,0 +1,98 @@
+[
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2104,
+    "message": "Market data farm connection is OK:cashfarm",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2104,
+    "message": "Market data farm connection is OK:usfuture",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2104,
+    "message": "Market data farm connection is OK:usopt.nj",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2104,
+    "message": "Market data farm connection is OK:usbond",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2104,
+    "message": "Market data farm connection is OK:usfarm.nj",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2104,
+    "message": "Market data farm connection is OK:usfarm",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2106,
+    "message": "HMDS data farm connection is OK:euhmds",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2106,
+    "message": "HMDS data farm connection is OK:fundfarm",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2106,
+    "message": "HMDS data farm connection is OK:ushmds",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:53+00:00",
+    "req_id": -1,
+    "error_time": null,
+    "error_code": 2158,
+    "message": "Sec-def data farm connection is OK:secdefil",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:12:55+00:00",
+    "req_id": 5001,
+    "error_time": null,
+    "error_code": 162,
+    "message": "Historical Market Data Service error message:API scanner subscription cancelled: 5001",
+    "advanced_reject": null
+  },
+  {
+    "timestamp_utc": "2026-12-16T12:13:08+00:00",
+    "req_id": 5004,
+    "error_time": null,
+    "error_code": 366,
+    "message": "No historical data query found for ticker id:5004",
+    "advanced_reject": null
+  }
+]

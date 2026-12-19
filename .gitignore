@@ -1,0 +1,19 @@
+# secrets and private configuration
+.env
+*.env
+*token*
+*secret*
+# TWS / API logs may contain account identifiers and market data
+api.*.log
+*.log
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+# new run outputs stay out of Git unless deliberately copied into evidence/
+output/
+# kept in Google Drive only (approved Git plan)
+*.skill
+draft/
+NVDA_DCF*
