@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "records": [
+    {
+      "setting": "Read-Only API",
+      "value": "enabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "order_safety"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Socket port",
+      "value": "7497",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "paper_guard"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Enable ActiveX and Socket Clients",
+      "value": "enabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "connection"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Auto-fallback to delayed market data when real-time is unavailable",
+      "value": "enabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "market_data"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": "Explains market_data_type 3 seen in the 2026-12-16 audit"
+    },
+    {
+      "setting": "Send market data in lots for US stocks for dual-mode API clients",
+      "value": "disabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "volume_unit"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Send volumes in lots from all market data sources for US stocks",
+      "value": "disabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "volume_unit"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Master API client ID",
+      "value": "blank",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "connection"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Timeout to send bulk data to API",
+      "value": "30",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "connection"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Reject messages above maximum allowed message rate",
+      "value": "disabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "pacing"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": "TWS does not enforce pacing here; the program's own rate limiter must"
+    },
+    {
+      "setting": "Historical data range reported to the API",
+      "value": "Requested Window",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "historical_data"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Logging level",
+      "value": "Error",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "diagnostics"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Create API message log file",
+      "value": "enabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "diagnostics"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": "Logs may contain account identifiers; never commit them"
+    },
+    {
+      "setting": "Include market data in API log file",
+      "value": "enabled",
+      "source": "TWS Configuration > API > Settings (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "diagnostics"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "API Precautions: all eight Bypass options",
+      "value": "all unchecked",
+      "source": "TWS Configuration > API > Precautions (user screenshot)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "order_safety"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Market Data API Acknowledgement",
+      "value": "enabled; form signed 2026-11-27",
+      "source": "IBKR Account Management (user screenshot; screenshot truncated at the bottom)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "market_data"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Market data subscriber status",
+      "value": "Non-Professional",
+      "source": "IBKR Account Management (user screenshot; screenshot truncated at the bottom)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "market_data"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": null
+    },
+    {
+      "setting": "Reuters Fundamentals subscription",
+      "value": "not found by the user",
+      "source": "IBKR Account Management (user screenshot; screenshot truncated at the bottom)",
+      "evidence_type": "MANUAL_ATTESTATION",
+      "attested_by": "user",
+      "detectable_by_api": false,
+      "applies_to_tests": [
+        "fundamentals"
+      ],
+      "recorded_at_utc": "2026-12-17T00:00:00Z",
+      "note": "UNVERIFIED: the screenshot was truncated; entitlement_status stays UNVERIFIED"
+    }
+  ]
+}
